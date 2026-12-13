@@ -16,6 +16,12 @@ public class DumpInfo
     public bool Enabled { get; set; } = true;
     public bool SystemApp { get; set; }
     public string ApkPath { get; set; } = string.Empty;
+
+    /// <summary>首次安装时间（已格式化，空表示设备未提供）</summary>
+    public string FirstInstallTime { get; set; } = string.Empty;
+
+    /// <summary>最近一次更新时间（已格式化）</summary>
+    public string LastUpdateTime { get; set; } = string.Empty;
 }
 
 /// <summary>
@@ -35,6 +41,12 @@ public static class DumpParser
 
     private static readonly Regex ApkName = new(
         @"baseApk=(?<p>\S+)", RegexOptions.Compiled);
+
+    private static readonly Regex FirstInstallTimeRe = new(
+        @"^\s*firstInstallTime=(?<v>.+)$", RegexOptions.Compiled | RegexOptions.Multiline);
+
+    private static readonly Regex LastUpdateTimeRe = new(
+        @"^\s*lastUpdateTime=(?<v>.+)$", RegexOptions.Compiled | RegexOptions.Multiline);
 
     /// <summary>解析 dumpsys 输出；空输出返回 null</summary>
     public static DumpInfo? Parse(string dump)
@@ -67,6 +79,41 @@ public static class DumpParser
         if (an.Success)
             info.ApkPath = an.Groups["p"].Value.Trim();
 
+        var fi = FirstInstallTimeRe.Match(dump);
+        if (fi.Success)
+            info.FirstInstallTime = NormalizeTime(fi.Groups["v"].Value);
+
+        var lu = LastUpdateTimeRe.Match(dump);
+        if (lu.Success)
+            info.LastUpdateTime = NormalizeTime(lu.Groups["v"].Value);
+
         return info;
+    }
+
+    /// <summary>
+    /// 兼容两种设备输出：日期字符串（2026-12-13 10:23:45）与 Unix 毫秒时间戳；
+    /// 无法识别时原样返回，便于用户自行判断。
+    /// </summary>
+    private static string NormalizeTime(string raw)
+    {
+        var v = raw.Trim();
+        if (v.Length == 0) return string.Empty;
+
+        if (long.TryParse(v, out var ms) && ms > 0)
+        {
+            try
+            {
+                return DateTimeOffset.FromUnixTimeMilliseconds(ms)
+                    .ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                return v;
+            }
+        }
+
+        return DateTime.TryParse(v, out var dt)
+            ? dt.ToString("yyyy-MM-dd HH:mm")
+            : v;
     }
 }

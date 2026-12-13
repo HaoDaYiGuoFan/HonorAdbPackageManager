@@ -23,8 +23,12 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Data\HonorPackageDb.json" />
+    <EmbeddedResource Include="Data\MaliciousPackageDb.json" />
     <Resource Include="Assets\logo-256.png" />
     <None Update="Data\HonorPackageDb.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Data\MaliciousPackageDb.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

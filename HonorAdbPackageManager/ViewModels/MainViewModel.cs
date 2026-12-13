@@ -313,13 +313,16 @@ public class MainViewModel : ViewModelBase
                 if (o is not PackageItem it) return false;
                 if (_hideDisabled && it.Status == Models.PackageStatus.Disabled) return false;
                 if (TypeFilter != "全部" && TypeFilter != it.TypeDisplay) return false;
-                // 每个关键词需命中任一字段（应用名称/包名/描述/备注），关键词之间取交集
+                // 每个关键词需命中任一字段（应用名称/包名/描述/备注/恶意特征），关键词之间取交集
                 foreach (var t in tokens)
                 {
                     var hit = it.PackageName.Contains(t, StringComparison.OrdinalIgnoreCase)
                            || it.AppLabel.Contains(t, StringComparison.OrdinalIgnoreCase)
                            || it.Description.Contains(t, StringComparison.OrdinalIgnoreCase)
-                           || it.Remark.Contains(t, StringComparison.OrdinalIgnoreCase);
+                           || it.Remark.Contains(t, StringComparison.OrdinalIgnoreCase)
+                           || it.MaliciousName.Contains(t, StringComparison.OrdinalIgnoreCase)
+                           || it.MaliciousCategory.Contains(t, StringComparison.OrdinalIgnoreCase)
+                           || it.MaliciousReason.Contains(t, StringComparison.OrdinalIgnoreCase);
                     if (!hit) return false;
                 }
                 return true;
@@ -501,6 +504,8 @@ public class MainViewModel : ViewModelBase
             item.Status = info.Enabled
                 ? Models.PackageStatus.Enabled
                 : Models.PackageStatus.Disabled;
+            item.InstallTime = info.FirstInstallTime;
+            item.LastUpdateTime = info.LastUpdateTime;
         }
         if (disabledSet.Contains(entry.PackageName))
             item.Status = Models.PackageStatus.Disabled;
@@ -533,6 +538,21 @@ public class MainViewModel : ViewModelBase
             item.UninstallRisk = Models.RiskLevel.Low;
             item.PackageType = isSystem ? Models.PackageType.SystemNormal : Models.PackageType.ThirdParty;
             item.CanUninstall = true;
+        }
+
+        var malicious = App.Malicious.Match(entry.PackageName);
+        if (malicious is not null)
+        {
+            item.IsMalicious = true;
+            item.MaliciousName = malicious.Name;
+            item.MaliciousCategory = malicious.Category;
+            item.MaliciousReason = malicious.Reason;
+            item.MaliciousSeverity = malicious.Severity;
+            item.MaliciousSource = malicious.Source;
+            var warning = $"⚠ 恶意应用特征命中：{malicious.Name}（{malicious.Severity}）";
+            item.Remark = string.IsNullOrEmpty(item.Remark)
+                ? warning
+                : item.Remark + Environment.NewLine + warning;
         }
 
         return item;

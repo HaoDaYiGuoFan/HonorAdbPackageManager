@@ -276,6 +276,10 @@
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Background" Value="Transparent"/>
         <Style.Triggers>
+            <!-- 恶意应用：整行淡红底；鼠标悬停 / 选中时由后续触发器覆盖 -->
+            <DataTrigger Binding="{Binding IsMalicious}" Value="True">
+                <Setter Property="Background" Value="{StaticResource DangerLightBrush}"/>
+            </DataTrigger>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{StaticResource ListHoverBrush}"/>
             </Trigger>

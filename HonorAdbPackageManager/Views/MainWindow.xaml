@@ -294,10 +294,22 @@
                                     <DataTemplate>
                                         <StackPanel>
                                             <TextBlock Text="{Binding AppLabel, Converter={StaticResource AppLabel}}"
-                                                       FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                                                       Foreground="{StaticResource TextPrimary}"
+                                                       TextTrimming="CharacterEllipsis"
                                                        Cursor="Hand" MouseLeftButtonUp="AppNameText_Click"
-                                                       ToolTip="点击查看权限 / 存储 / 流量 / 启动控制详情"/>
+                                                       ToolTip="点击查看权限 / 存储 / 流量 / 启动控制详情">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMalicious}" Value="True">
+                                                                <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                             <TextBlock Text="{Binding VersionName}" FontSize="11"
                                                        Foreground="{StaticResource TextSecondary}"
                                                        TextTrimming="CharacterEllipsis"/>
@@ -311,6 +323,11 @@
                                         <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
                                         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
                                         <Setter Property="FontSize" Value="12"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMalicious}" Value="True">
+                                                <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
@@ -350,6 +367,41 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="恶意应用" Width="180" SortMemberPath="IsMalicious">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="4" Padding="7,2" HorizontalAlignment="Left">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Setter Property="Background" Value="{StaticResource WarnLightBrush}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsMalicious}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding MaliciousSeverity}" Value="高危">
+                                                            <Setter Property="Background" Value="{StaticResource DangerLightBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding MaliciousDisplay}" FontSize="11" FontWeight="SemiBold"
+                                                       ToolTip="{Binding MaliciousToolTip}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource WarnBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding MaliciousSeverity}" Value="高危">
+                                                                <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTemplateColumn Header="当前状态" Width="78" SortMemberPath="Status">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -369,6 +421,17 @@
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="安装时间" Width="132" SortMemberPath="InstallTime">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding InstallTimeDisplay}"
+                                                   FontSize="12" Foreground="{StaticResource TextSecondary}"
+                                                   ToolTip="{Binding InstallToolTip}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>

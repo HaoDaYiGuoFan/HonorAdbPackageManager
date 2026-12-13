@@ -1,0 +1,191 @@
+{
+  "SchemaVersion": "1",
+  "UpdatedAt": "2026-12-13",
+  "Disclaimer": "本库仅归纳公开安全资讯中常见的恶意应用命名特征与历史样本包名，用于风险提示，不代表对任何具体应用的定性结论。命中结果可能存在误报，请结合权限申请、安装来源与实际应用行为人工核实，并以正规安全厂商的检测结果为准。库文件可自行编辑或通过程序目录 Data\\MaliciousPackageDb.json 维护更新。",
+  "Packages": {
+    "com.android.system.update": {
+      "Name": "伪装系统更新",
+      "Category": "伪装系统组件 / 广告木马",
+      "Reason": "恶意样本常使用近似系统更新的包名诱导安装，随后推送广告或下载其他应用；正版系统更新不会以普通 APK 形式分发。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.android.update.service": {
+      "Name": "伪装系统更新服务",
+      "Category": "伪装系统组件",
+      "Reason": "以系统更新服务名义驻留后台，常见于广告木马与静默下载木马。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.system.update": {
+      "Name": "伪装系统升级",
+      "Category": "伪装系统组件",
+      "Reason": "非官方系统升级包名，常见于诱导安装与恶意推送样本。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.android.system.service": {
+      "Name": "伪装系统服务",
+      "Category": "伪装系统组件 / 隐私窃取",
+      "Reason": "以系统服务名义申请无障碍与短信权限，常用于窃取验证码和拦截短信。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.android.security.center": {
+      "Name": "伪装安全中心",
+      "Category": "仿冒安全软件",
+      "Reason": "仿冒系统安全中心界面，诱导用户授权或输入账号信息。",
+      "Severity": "疑似",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.android.clean.master": {
+      "Name": "伪装清理工具",
+      "Category": "广告木马",
+      "Reason": "以清理加速为名高频弹窗、捆绑推广，常见于国内第三方恶意推广样本。",
+      "Severity": "中危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.android.antivirus": {
+      "Name": "伪装杀毒软件",
+      "Category": "仿冒安全软件",
+      "Reason": "仿冒杀毒软件制造安全恐慌，诱导付费或安装其他应用。",
+      "Severity": "疑似",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.sms.monitor": {
+      "Name": "短信拦截木马",
+      "Category": "短信窃取 / 验证码劫持",
+      "Reason": "此类样本申请短信读取权限并上传验证码，常用于账号盗取与资金诈骗。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.sms.backup.tool": {
+      "Name": "短信备份窃取",
+      "Category": "隐私窃取",
+      "Reason": "以短信备份为名上传用户短信内容，存在隐私泄露风险。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.mobile.pay.sms": {
+      "Name": "短信扣费木马",
+      "Category": "恶意扣费",
+      "Reason": "通过发送或拦截付费短信产生不明扣费，是早期国内恶意应用常见类型。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.remote.control": {
+      "Name": "远控木马",
+      "Category": "远程控制",
+      "Reason": "具备远程指令下发能力，可静默操作设备、读取通知与文件。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.android.remote": {
+      "Name": "远控木马（系统伪装）",
+      "Category": "远程控制 / 伪装系统组件",
+      "Reason": "伪装为系统组件的远程控制模块，风险极高。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.download.silent": {
+      "Name": "静默下载木马",
+      "Category": "恶意推广 / 静默安装",
+      "Reason": "在无用户确认的情况下下载并安装其他 APK，常伴随广告刷量。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.ad.push.service": {
+      "Name": "广告推送木马",
+      "Category": "广告骚扰",
+      "Reason": "常驻后台推送锁屏广告与通知栏广告，难以正常卸载。",
+      "Severity": "中危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.accessibility.service": {
+      "Name": "无障碍劫持木马",
+      "Category": "无障碍滥用",
+      "Reason": "滥用无障碍服务自动点击、读取屏幕内容，常用于绕过验证与自动安装。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.bet.game.app": {
+      "Name": "博彩诱导应用",
+      "Category": "博彩 / 诈骗诱导",
+      "Reason": "以博彩游戏诱导充值，常伴随资金风险与恶意推广。",
+      "Severity": "中危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.loan.fast": {
+      "Name": "违规贷款诱导",
+      "Category": "贷款诈骗 / 隐私收集",
+      "Reason": "以快速贷款为名过度收集通讯录与身份信息，存在诈骗与骚扰风险。",
+      "Severity": "中危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.weixin.update": {
+      "Name": "仿冒微信更新",
+      "Category": "仿冒社交应用",
+      "Reason": "仿冒知名社交应用的更新包，用于钓鱼与账号窃取。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.qq.secure": {
+      "Name": "仿冒 QQ 安全中心",
+      "Category": "仿冒社交应用",
+      "Reason": "伪装成社交应用的安全组件，诱导输入账号密码。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.douyin.update": {
+      "Name": "仿冒短视频更新",
+      "Category": "仿冒应用 / 广告推广",
+      "Reason": "以知名短视频应用更新名义分发，常用于广告推广与捆绑安装。",
+      "Severity": "疑似",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.android.data.sync": {
+      "Name": "隐私数据窃取",
+      "Category": "隐私窃取",
+      "Reason": "伪装为数据同步服务批量上传通讯录、短信与文件。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Exact"
+    },
+    "com.trojan.": {
+      "Name": "木马样本命名空间",
+      "Category": "恶意软件家族特征",
+      "Reason": "安全样本中常见的木马命名空间前缀，命中后请务必核实安装来源与行为。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Prefix"
+    },
+    "com.malware.": {
+      "Name": "恶意样本命名空间",
+      "Category": "恶意软件家族特征",
+      "Reason": "安全样本中常见的恶意软件命名空间前缀，命中后请务必核实安装来源与行为。",
+      "Severity": "高危",
+      "Source": "公开安全资讯归纳（特征样本）",
+      "MatchMode": "Prefix"
+    }
+  }
+}

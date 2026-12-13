@@ -8,6 +8,7 @@ public partial class App : Application
     public static Services.LogService Log { get; private set; } = new();
     public static Services.AdbService Adb { get; private set; } = null!;
     public static Services.KnowledgeService Knowledge { get; private set; } = null!;
+    public static Services.MaliciousPackageService Malicious { get; private set; } = null!;
     public static Services.IconCacheService Icons { get; private set; } = null!;
     public static Services.SettingsService Settings { get; private set; } = null!;
     public static Services.SystemSettingsService SystemSettings { get; private set; } = null!;
@@ -40,7 +41,9 @@ public partial class App : Application
 
         Knowledge = new Services.KnowledgeService(Log);
         Knowledge.Load();
-            Log.StartSessionFile();
+        Malicious = new Services.MaliciousPackageService(Log);
+        Malicious.Load();
+        Log.StartSessionFile();
 
         Settings = new Services.SettingsService();
         Adb = new Services.AdbService(Log);
