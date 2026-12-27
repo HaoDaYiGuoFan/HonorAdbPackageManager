@@ -1,0 +1,11 @@
+global|window_animation_scale|1.0
+global|transition_animation_scale|1.0
+global|animator_duration_scale|1.0
+system|screen_off_timeout|300000
+secure|icon_blacklist|powersavingmode
+system|battery_percent_switch|1
+system|show_network_speed_enabled|0
+global|stay_on_while_plugged_in|0
+system|show_touches|0
+system|pointer_location|0
+global|strict_mode|0

@@ -1,34 +1,10 @@
-﻿# ===== 构建输出 =====
-[Bb]in/
-[Oo]bj/
-[Bb]in/[Dd]ebug/
-[Bb]in/[Rr]elease/
+# Build output and packaged releases (attach to GitHub Releases instead)
+/target
+/dist
+**/*.rs.bk
+*.pdb
 
-# ===== 发布/打包产物（可再生，不入库） =====
-publish/
-publish_sc/
-publish_new/
-release_stage*/
-HonorAdbPackageManager-dist/
-*.zip
-
-# ===== IDE / 用户配置 =====
-.vs/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-
-# ===== 日志/临时/备份 =====
-*.log
-*.tmp
-*.bak-*
-*.bak
-# ===== 源码目录内的编译/发布残留（某次构建误输出到项目根，均已可再生） =====
-HonorAdbPackageManager/HonorAdbPackageManager/*.dll
-HonorAdbPackageManager/HonorAdbPackageManager/*.exe
-HonorAdbPackageManager/HonorAdbPackageManager/*.pdb
-HonorAdbPackageManager/HonorAdbPackageManager/*.deps.json
-HonorAdbPackageManager/HonorAdbPackageManager/*.runtimeconfig.json
-HonorAdbPackageManager/HonorAdbPackageManager/HonorPackageDb.json
-HonorAdbPackageManager/HonorAdbPackageManager/zh-Hans/
+# Local scaffolding / smoke-test artifacts
+build-skeleton.log
+/dev-tools/mock-adb/mock_adb.exe
+/dev-tools/mock-adb/mock_settings.txt
